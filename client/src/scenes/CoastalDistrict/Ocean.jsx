@@ -6,7 +6,7 @@
 // version animated a material that had no uniforms; this one actually
 // displaces a small vertex grid, which is cheap (under 2.5k vertices).
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { SEA_LEVEL, WORLD_SIZE } from "./terrain.js";
@@ -26,6 +26,8 @@ export default function Ocean() {
       basePositions: Float32Array.from(geo.attributes.position.array),
     };
   }, []);
+
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   useFrame(({ clock }) => {
     const mesh = meshRef.current;
@@ -49,11 +51,13 @@ export default function Ocean() {
   return (
     <mesh ref={meshRef} geometry={geometry} name="ocean" renderOrder={-1}>
       <meshStandardMaterial
-        color="#1c5d78"
-        roughness={0.22}
-        metalness={0.35}
+        color="#196b8c"
+        emissive="#0d3b4f"
+        emissiveIntensity={0.12}
+        roughness={0.16}
+        metalness={0.42}
         transparent
-        opacity={0.94}
+        opacity={0.93}
       />
     </mesh>
   );

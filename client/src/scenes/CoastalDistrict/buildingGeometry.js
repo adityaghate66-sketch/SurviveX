@@ -24,6 +24,7 @@ export function getMaterial(name, color, options = {}) {
       color: colorKey,
       roughness: 0.82,
       metalness: 0.04,
+      envMapIntensity: 0.9,
       ...options,
     });
     MATERIAL_CACHE.set(key, material);

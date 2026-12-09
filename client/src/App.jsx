@@ -42,6 +42,7 @@ import {
   updateSessionProgress,
 } from "./services/api.js";
 import { multiplayerClient } from "./services/multiplayer.js";
+import { ambientAudio } from "./services/ambientAudio.js";
 import { clearSession, readSession } from "./site/services/authStorage.js";
 import { DEV_MODE, debug, debugThrottled } from "./services/debugLog.js";
 import "./App.css";
@@ -238,6 +239,18 @@ export default function App({ onExitWorld }) {
   const handleSettingsReset = useCallback(() => {
     setGameSettings(resetGameSettings());
   }, []);
+
+  useEffect(() => {
+    ambientAudio.update({
+      scene,
+      active: phase === "playing",
+      paused: paused || settingsOpen,
+      disasterActive: disasterState !== "none",
+      settings: gameSettings,
+    });
+  }, [scene, phase, paused, settingsOpen, disasterState, gameSettings]);
+
+  useEffect(() => () => ambientAudio.dispose(), []);
 
   // HUD state for hazards and action prompts
   const [hazardState, setHazardState] = useState({

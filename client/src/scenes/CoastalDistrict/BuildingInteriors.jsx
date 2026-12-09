@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { getMeshHeight } from "./terrain.js";
 import { getBuildingById } from "./buildingCatalog.js";
 import { LANDMARKS } from "./cityLayout.js";
+import DistanceLODGroup from "./DistanceLODGroup.jsx";
 
 // --- Shared geometries ---
 const WALL = new THREE.BoxGeometry(2, 3, 0.3);
@@ -682,8 +683,8 @@ function ShelterInterior(position, width, depth, height, rng) {
 const YELLOW_MAT = new THREE.MeshStandardMaterial({ color: "#d8a33a", roughness: 0.7, metalness: 0.08 });
 
 export default function BuildingInteriors() {
-  const elements = useMemo(() => {
-    const els = [];
+  const buildingGroups = useMemo(() => {
+    const groups = [];
 
     // Priority buildings and their interior functions
     const priorityBuildings = [
@@ -721,16 +722,28 @@ export default function BuildingInteriors() {
       const rng = createRng(202650 + allBuildings.indexOf(building));
 
       const interiorEls = building.interior(position, width, depth, height, rng);
-      els.push(...interiorEls);
+      groups.push({
+        id: building.id,
+        position: [position.x, getMeshHeight(position.x, position.z), position.z],
+        meshes: interiorEls,
+      });
     });
 
-    return els;
+    return groups;
   }, []);
 
   return (
     <group name="building-interiors">
-      {elements.map((el, i) => (
-        <primitive key={el.uuid || i} object={el} />
+      {buildingGroups.map((group) => (
+        <DistanceLODGroup
+          key={group.id}
+          position={group.position}
+          maxDistance={150}
+        >
+          {group.meshes.map((mesh, idx) => (
+            <primitive key={`${group.id}-${idx}`} object={mesh} />
+          ))}
+        </DistanceLODGroup>
       ))}
     </group>
   );

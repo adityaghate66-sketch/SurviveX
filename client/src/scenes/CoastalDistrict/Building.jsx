@@ -36,10 +36,12 @@ function getPalette(styleId, seed) {
     trim: getMaterial("trim", style.trimColor, { roughness: 0.8, metalness: 0.02 }),
     accent: getMaterial("accent", style.accentColor, { roughness: 0.72, metalness: 0.08 }),
     glass: getMaterial("glass", "#9fbfc9", {
-      roughness: 0.22,
-      metalness: 0.28,
+      roughness: 0.16,
+      metalness: 0.35,
+      emissive: "#6ba4b8",
+      emissiveIntensity: 0.08,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.74,
     }),
     dark: getMaterial("dark", "#30383b", { roughness: 0.65, metalness: 0.25 }),
     stone: getMaterial("stone", "#918b7d", { roughness: 0.96, metalness: 0 }),
@@ -49,7 +51,12 @@ function getPalette(styleId, seed) {
       metalness: 0,
       side: THREE.DoubleSide,
     }),
-    sign: getMaterial("sign", style.accentColor, { roughness: 0.58, metalness: 0.12 }),
+    sign: getMaterial("sign", style.accentColor, {
+      roughness: 0.54,
+      metalness: 0.14,
+      emissive: style.accentColor,
+      emissiveIntensity: 0.06,
+    }),
   };
 }
 

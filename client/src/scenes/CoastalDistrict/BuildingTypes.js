@@ -19,6 +19,8 @@ export const PORTUGUESE_COLONIAL = Object.freeze({
   wallThickness: 0.5,
   columnRadius: 0.2,
   balconyDepth: 0.6,
+  roughness: 0.86,
+  metalness: 0.02,
 });
 
 // Tropical Modernist Style
@@ -29,6 +31,8 @@ export const TROPICAL_MODERN = Object.freeze({
   accentColor: "#ff6347",
   trimColor: "#f6f1e7",
   wallThickness: 0.4,
+  roughness: 0.76,
+  metalness: 0.05,
 });
 
 // Goan Church Style (for important civic buildings)
@@ -40,6 +44,8 @@ export const GOAN_CHURCH = Object.freeze({
   trimColor: "#fffaf0",
   domeRadius: 3,
   bellTowerHeight: 8,
+  roughness: 0.84,
+  metalness: 0.03,
 });
 
 // Harbour Industrial Style
@@ -61,6 +67,8 @@ export const RESIDENTIAL_PORTUGUESE = Object.freeze({
   accentColor: "#deb887",
   trimColor: "#f4ead8",
   balconyRailColor: "#8b4513",
+  roughness: 0.86,
+  metalness: 0.02,
 });
 
 // Tropical Resort Style (hotels/beachfront)
@@ -71,6 +79,8 @@ export const TROPICAL_RESORT = Object.freeze({
   accentColor: "#20b2aa",
   trimColor: "#fff7e8",
   whiteTrim: true,
+  roughness: 0.78,
+  metalness: 0.04,
 });
 
 // Commercial Market Style
@@ -81,6 +91,8 @@ export const COMMERCIAL_MARKET = Object.freeze({
   accentColor: "#32cd32",
   trimColor: "#fff3d0",
   colorful: true,
+  roughness: 0.84,
+  metalness: 0.03,
 });
 
 // Civic / public institution. Calm, solid and legible at a distance.
